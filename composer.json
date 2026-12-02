@@ -3,7 +3,7 @@
   "description": "Kirby Language Selector",
   "license": "MIT",
   "type": "kirby-plugin",
-  "version": "1.1.9",
+  "version": "1.1.10",
   "authors": [
     {
       "name": "JUNO",
@@ -12,5 +12,10 @@
   ],
   "require": {
     "getkirby/composer-installer": "^1.1"
+  },
+  "extra": {
+    "kirby": {
+      "compatible": "^4.0"
+    }
   }
 }
