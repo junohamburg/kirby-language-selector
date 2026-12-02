@@ -52,7 +52,7 @@ return [
 ## Contributions
 ### Plugin Translations
 
-The dialog text and tooltips are not translated into every language that the Kirby panel supports. For missing languages, feel free to add a pull request with a new `yml` translation file in [this folder](https://github.com/junohamburg/kirby-language-selector/tree/main/translations).
+The dialog text and tooltips are not translated into every language that the Kirby panel supports. For missing languages, feel free to add a pull request with a new `php` translation file in [this folder](https://github.com/junohamburg/kirby-language-selector/tree/main/translations) and register it in the `translations` option in `index.php`.
 
 ## Disclaimer
 
