@@ -38,5 +38,6 @@ Kirby::plugin('junohamburg/language-selector', [
     'fr'    => require __DIR__ . '/translations/fr.php',
     'is'    => require __DIR__ . '/translations/is.php',
     'pt_PT' => require __DIR__ . '/translations/pt_PT.php',
+    'ro'    => require __DIR__ . '/translations/ro.php',
   ],
 ]);
