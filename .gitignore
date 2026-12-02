@@ -1,2 +1,5 @@
 # OS files
 .DS_Store
+
+node_modules
+index.dev.js

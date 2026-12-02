@@ -7,8 +7,7 @@ use Kirby\Cms\ModelWithContent;
 use Kirby\Cms\Page;
 use Kirby\Cms\Site;
 use Kirby\Cms\User;
-use Kirby\Toolkit\Escape;
-use Kirby\Toolkit\I18n;
+use Kirby\Toolkit\HtmlString;
 
 // Shared dialog callback functions
 $load = function (ModelWithContent $model, string $language) {
@@ -18,10 +17,10 @@ $load = function (ModelWithContent $model, string $language) {
   return [
     'component' => 'k-remove-dialog',
     'props' => [
-      'text' => I18n::template(
+      'text' => HtmlString::translate(
         'junohamburg.language-selector.' . $model::CLASS_ALIAS . '.delete.confirm',
         [
-          'language' => Escape::html($language->name()),
+          'language' => $language->name(),
           'title'    => match (true) {
             $model instanceof Site => $model->title(),
             $model instanceof Page => $model->title(),

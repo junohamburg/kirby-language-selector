@@ -4,8 +4,8 @@ use Composer\Semver\Semver;
 use Kirby\Cms\App as Kirby;
 
 // Validate Kirby version
-if (Semver::satisfies(Kirby::version() ?? '0.0.0', '~5.0') === false) {
-  throw new Exception('The language selector plugin requires Kirby 5');
+if (Semver::satisfies(Kirby::version() ?? '0.0.0', '~6.0') === false) {
+  throw new Exception('The language selector plugin requires Kirby 6');
 }
 
 load([

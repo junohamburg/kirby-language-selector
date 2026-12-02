@@ -2,8 +2,8 @@
 
 use Kirby\Cms\App;
 use Kirby\Cms\ModelWithContent;
-use Kirby\Panel\Ui\Buttons\LanguagesDropdown;
-use Kirby\Panel\Ui\Buttons\ViewButton;
+use Kirby\Panel\Controller\Dropdown\LanguagesDropdownController;
+use Kirby\Panel\Ui\Button\ViewButton;
 use Kirby\Toolkit\A;
 use Kirby\Toolkit\I18n;
 
@@ -22,13 +22,13 @@ class LanguageSelector extends ViewButton
 
   protected function languages(): array
   {
-    $dropdown = new LanguagesDropdown($this->model);
-    $options  = $dropdown->options();
+    $dropdown = new LanguagesDropdownController($this->model);
+    $options  = $dropdown->load();
     $options  = A::filter($options, fn ($option) => $option !== '-');
     $options  = A::map($options, fn ($option) => [
       ...$option,
-      'theme' => $this->theme($option),
-      'title' => $this->title($option),
+      'theme' => $this->languageTheme($option),
+      'title' => $this->languageTitle($option),
     ]);
     return array_values($options);
   }
@@ -47,7 +47,7 @@ class LanguageSelector extends ViewButton
   /**
   * Returns the options for the translations delete dropdown
   */
-  protected function options(): array
+  public function options(): array
   {
     if ($this->kirby->option('junohamburg.language-selector.allowDelete') !== true) {
       return [];
@@ -88,7 +88,7 @@ class LanguageSelector extends ViewButton
   /**
   * Returns the theme for a language button
   */
-  protected function theme(array $language): string|null
+  protected function languageTheme(array $language): string|null
   {
     if ($language['code'] === $this->kirby->language()->code()) {
       return 'dark';
@@ -104,7 +104,7 @@ class LanguageSelector extends ViewButton
   /**
   * Returns the title for a language button
   */
-  protected function title(array $language): string
+  protected function languageTitle(array $language): string
   {
     if ($this->model->version('latest')->exists($language['code']) === false) {
       return I18n::template(

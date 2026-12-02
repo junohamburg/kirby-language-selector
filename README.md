@@ -1,10 +1,10 @@
 # Kirby Language Selector
 
-This plugin for **Kirby 5** replaces the default language dropdown with a customized version. It displays the translation state of each language and adds a dropdown for deleting translations.
+This plugin for **Kirby 6** replaces the default language dropdown with a customized version. It displays the translation state of each language and adds a dropdown for deleting translations.
 
 ![Language Selector in Kirby panel](https://github.com/junohamburg/kirby-language-selector/assets/77532479/5beffbc7-22d5-42b8-8026-8e379db6b99f)
 
-Please note: If you are using **Kirby 4**, please install [v1.1.9](https://github.com/junohamburg/kirby-language-selector/releases/tag/1.1.9).
+Please note: If you are using **Kirby 5**, please install [v2.0.7](https://github.com/junohamburg/kirby-language-selector/releases/tag/2.0.7). If you are using **Kirby 4**, please install [v1.1.10](https://github.com/junohamburg/kirby-language-selector/releases/tag/1.1.10).
 
 ### UI states
 
@@ -50,6 +50,7 @@ return [
 ```
 
 ## Contributions
+
 ### Plugin Translations
 
 The dialog text and tooltips are not translated into every language that the Kirby panel supports. For missing languages, feel free to add a pull request with a new `php` translation file in [this folder](https://github.com/junohamburg/kirby-language-selector/tree/main/translations) and register it in the `translations` option in `index.php`.
