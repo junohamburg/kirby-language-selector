@@ -11,6 +11,8 @@ use Kirby\Toolkit\HtmlString;
 
 // Shared dialog callback functions
 $load = function (ModelWithContent $model, string $language) {
+  $model->guards()->ensureAvailable('update');
+
   $kirby    = App::instance();
   $language = $kirby->language($language);
 
@@ -35,6 +37,7 @@ $load = function (ModelWithContent $model, string $language) {
 };
 
 $submit = function (ModelWithContent $model, string $language) {
+  $model->guards()->ensureAvailable('update');
   $model->version('latest')->delete($language);
 
   return [

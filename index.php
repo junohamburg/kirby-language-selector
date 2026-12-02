@@ -18,13 +18,17 @@ Kirby::plugin('junohamburg/language-selector', [
   ],
   'areas' => [
     'site' => function () {
-      if (Kirby::instance()->language() === null) {
+      $kirby = Kirby::instance();
+
+      if ($kirby->language() === null) {
         return [];
       }
 
       return [
         'buttons' => require __DIR__ . '/config/buttons.php',
-        'dialogs' => require __DIR__ . '/config/dialogs.php',
+        'dialogs' => $kirby->option('junohamburg.language-selector.allowDelete') === true
+          ? require __DIR__ . '/config/dialogs.php'
+          : [],
       ];
     }
   ],

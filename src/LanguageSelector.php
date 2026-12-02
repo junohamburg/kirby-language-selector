@@ -53,6 +53,10 @@ class LanguageSelector extends ViewButton
       return [];
     }
 
+    if ($this->model->guards()->isAvailable('update') === false) {
+      return [];
+    }
+
     $version = $this->model->version('latest');
 
     // Create dropdown options
